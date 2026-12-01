@@ -15,7 +15,14 @@
 //!
 //! Two methods are available:
 //! - [`StreamingTreeBuilder::build_root_hash`]: Serial stem hashing
-//! - [`StreamingTreeBuilder::build_root_hash_parallel`]: Parallel stem hashing (requires `parallel` feature)
+#![cfg_attr(
+    feature = "parallel",
+    doc = "- [`StreamingTreeBuilder::build_root_hash_parallel`]: Parallel stem hashing (requires `parallel` feature)"
+)]
+#![cfg_attr(
+    not(feature = "parallel"),
+    doc = "- `StreamingTreeBuilder::build_root_hash_parallel`: Parallel stem hashing (requires `parallel` feature)"
+)]
 //!
 //! The parallel version groups entries by stem serially (O(n) streaming), then
 //! computes stem hashes concurrently via rayon.
@@ -39,7 +46,14 @@ use crate::{error::Result, Blake3Hasher, Hasher, Stem, SubIndex, TreeKey, UbtErr
 /// # Usage
 ///
 /// 1. Sort all `(TreeKey, B256)` entries by key (stem, then subindex) in lexicographic order
-/// 2. Call [`build_root_hash`](Self::build_root_hash) or [`build_root_hash_parallel`](Self::build_root_hash_parallel)
+#[cfg_attr(
+    feature = "parallel",
+    doc = "2. Call [`build_root_hash`](Self::build_root_hash) or [`build_root_hash_parallel`](Self::build_root_hash_parallel)"
+)]
+#[cfg_attr(
+    not(feature = "parallel"),
+    doc = "2. Call [`build_root_hash`](Self::build_root_hash)"
+)]
 /// 3. Receive the root hash without keeping the full tree in memory
 ///
 /// # Memory Usage
