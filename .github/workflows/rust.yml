@@ -96,6 +96,11 @@ jobs:
       - name: Build docs
         run: cargo doc --no-deps
 
+      - name: Build docs (no default features)
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+        run: cargo doc --no-deps --no-default-features
+
       - name: Check dependencies (cargo-deny)
         uses: EmbarkStudios/cargo-deny-action@34899fc7ba81ca6268d5947a7a16b4649013fea1 # v2.0.11
         with:
@@ -124,7 +129,7 @@ jobs:
           echo "- Clippy (no default features, lib)" >> $GITHUB_STEP_SUMMARY
           echo "- Clippy (all features, lib)" >> $GITHUB_STEP_SUMMARY
           echo "- Clippy (all features, all targets)" >> $GITHUB_STEP_SUMMARY
-          echo "- Docs" >> $GITHUB_STEP_SUMMARY
+          echo "- Docs (default and no default features)" >> $GITHUB_STEP_SUMMARY
 
   msrv:
     name: MSRV (Rust 1.85.0)
